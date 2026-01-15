@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_NAME=${APP_NAME:-whatsapp-webhook}
+      - WEBHOOK_SECRET=${WEBHOOK_SECRET}
+      - DATABASE_URL=${DATABASE_URL:-sqlite:////data/app.db}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - db_data:/data
+
+volumes:
+  db_data:

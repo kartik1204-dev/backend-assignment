@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic>=2.12
+pydantic-settings
+prometheus_client
